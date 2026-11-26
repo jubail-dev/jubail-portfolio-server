@@ -306,9 +306,9 @@ const connectDB = async () => {
     });
 
     console.log("MongoDB connected successfully!");
-  } catch (error) {
+    } catch (error) {
     console.error("MongoDB connection failed:", error.message);
-    process.exit(1);
+    throw error;
   }
 };
 
@@ -2785,18 +2785,15 @@ app.use((error, req, res, next) => {
   });
 });
 
-// Start server after database connection
-const startServer = async () => {
-  try {
-    await connectDB();
+// Connect to MongoDB
+await connectDB();
 
-    app.listen(PORT, () => {
-      console.log(`Server is running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error.message);
-    process.exit(1);
-  }
-};
+// Start local server outside Vercel
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
+}
 
-startServer();
+// Export Express application for Vercel
+export default app;
