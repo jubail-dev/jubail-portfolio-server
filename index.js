@@ -2524,6 +2524,7 @@ app.post(
   },
 );
 
+
 // Upload resume PDF (Admin only)
 app.post(
   "/api/admin/upload/resume",
@@ -2538,6 +2539,7 @@ app.post(
 
       const result = await uploadToCloudinary(req.file.buffer, {
         folder: "jubail-portfolio/resume",
+        public_id: `Jubail-Resume-${Date.now()}.pdf`,
         resource_type: "raw",
       });
 
@@ -2558,6 +2560,7 @@ app.post(
     }
   },
 );
+
 
 app.post(
   "/api/admin/upload/certificate",
